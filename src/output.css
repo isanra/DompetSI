@@ -599,6 +599,12 @@
   .right-0 {
     right: calc(var(--spacing) * 0);
   }
+<<<<<<< HEAD
+=======
+  .right-4 {
+    right: calc(var(--spacing) * 4);
+  }
+>>>>>>> 8835a397ac8d2673162c8bafdb0fda2feeff4fbc
   .-bottom-3 {
     bottom: calc(var(--spacing) * -3);
   }
@@ -626,6 +632,12 @@
   .isolation-auto {
     isolation: auto;
   }
+<<<<<<< HEAD
+=======
+  .z-10 {
+    z-index: 10;
+  }
+>>>>>>> 8835a397ac8d2673162c8bafdb0fda2feeff4fbc
   .z-40 {
     z-index: 40;
   }
@@ -989,9 +1001,12 @@
   .w-64 {
     width: calc(var(--spacing) * 64);
   }
+<<<<<<< HEAD
   .w-\[90\%\] {
     width: 90%;
   }
+=======
+>>>>>>> 8835a397ac8d2673162c8bafdb0fda2feeff4fbc
   .w-full {
     width: 100%;
   }
@@ -1743,9 +1758,12 @@
   .bg-amber-600 {
     background-color: var(--color-amber-600);
   }
+<<<<<<< HEAD
   .bg-black {
     background-color: var(--color-black);
   }
+=======
+>>>>>>> 8835a397ac8d2673162c8bafdb0fda2feeff4fbc
   .bg-emerald-100 {
     background-color: var(--color-emerald-100);
   }
@@ -2563,6 +2581,13 @@
     --tw-duration: 75ms;
     transition-duration: 75ms;
   }
+<<<<<<< HEAD
+=======
+  .duration-200 {
+    --tw-duration: 200ms;
+    transition-duration: 200ms;
+  }
+>>>>>>> 8835a397ac8d2673162c8bafdb0fda2feeff4fbc
   .ease-in {
     --tw-ease: var(--ease-in);
     transition-timing-function: var(--ease-in);

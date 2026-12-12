@@ -78,5 +78,20 @@ $result = $conn->query($query);
       <script src="/assets/js/parent.js"></script>
       <script src="/assets/js/admin.js"></script>
     </body>
+<<<<<<< HEAD
+=======
+    <script>
+      document.addEventListener("DOMContentLoaded", function () {
+        const sidebar = document.getElementById("logo-sidebar");
+        const toggleBtn = document.querySelector("[data-drawer-toggle='logo-sidebar']");
+
+        toggleBtn?.addEventListener("click", function () {
+          sidebar.classList.toggle("-translate-x-full");
+          sidebar.classList.toggle("translate-x-0");
+        });
+      });
+    </script>
+
+>>>>>>> 8835a397ac8d2673162c8bafdb0fda2feeff4fbc
   </html>
 </php?>

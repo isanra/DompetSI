@@ -1,13 +1,21 @@
 <?php
 include_once 'conn.php';
 
+<<<<<<< HEAD
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['addSantri']) && isset($_FILES['foto'])) {
+=======
+if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['add_santri']) && isset($_FILES['foto'])) {
+>>>>>>> 8835a397ac8d2673162c8bafdb0fda2feeff4fbc
   $nis = $_POST['nis'];
   $nama = $_POST['nama'];
   $kelas = $_POST['kelas'];
   $tgl_lahir = $_POST['lahir'];
   $kampus = $_POST['kampus'];
+<<<<<<< HEAD
   $pass = password_hash($_POST['pass'], PASSWORD_DEFAULT);
+=======
+  $pass = password_hash($_POST['pass'], PASSWORD_DEFAULT);  
+>>>>>>> 8835a397ac8d2673162c8bafdb0fda2feeff4fbc
 
   // Cek apakah sudah ada santri dengan NIS atau Nama yang sama
   $checkQuery = "SELECT id FROM santri WHERE nis = ? OR nama = ?";
@@ -64,7 +72,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['addSantri']) && isset
         }
 
         // Redirect agar tidak double saat refresh
+<<<<<<< HEAD
         header("Location: addSantri.php?success=1");
+=======
+        header("Location: add_santri.php?success=1");
+>>>>>>> 8835a397ac8d2673162c8bafdb0fda2feeff4fbc
         exit;
       } else {
         echo "❌ Error simpan santri: " . $conn->error;
@@ -91,7 +103,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['addSantri']) && isset
     <p style="color: green;">✅ Data santri berhasil disimpan!</p>
   <?php endif; ?>
 
+<<<<<<< HEAD
   <form action="addSantri.php" method="POST" enctype="multipart/form-data" onsubmit="disableButton()">
+=======
+  <form action="add_santri.php" method="POST" enctype="multipart/form-data" onsubmit="disableButton()">
+>>>>>>> 8835a397ac8d2673162c8bafdb0fda2feeff4fbc
     <label for="nis">NIS</label>
     <input type="text" name="nis" placeholder="Masukan NIS" required><br>
 
@@ -118,7 +134,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['addSantri']) && isset
     <label for="foto">Foto</label>
     <input type="file" name="foto" required><br>
 
+<<<<<<< HEAD
     <button type="submit" name="addSantri" id="submitBtn">Tambah Santri</button>
+=======
+    <button type="submit" name="add_santri" id="submitBtn">Tambah Santri</button>
+>>>>>>> 8835a397ac8d2673162c8bafdb0fda2feeff4fbc
   </form>
 
   <script>

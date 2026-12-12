@@ -1,8 +1,16 @@
+<<<<<<< HEAD
 <nav class="fixed top-0 z-50 w-full bg-white border-b border-gray-200 rounded-b-4xl hidden md:flex">
       <div class="px-3 py-3 lg:px-5 lg:pl-3">
         <div class="flex items-center justify-between">
           <div class="flex items-center justify-start rtl:justify-end">
             <a href="" class="flex ms-2 md:me-24">
+=======
+<nav class="fixed top-0 z-50 w-full bg-white border-b border-gray-200 rounded-b-4xl hidden lg:flex">
+      <div class="px-3 py-3 lg:px-5 lg:pl-3">
+        <div class="flex items-center justify-between">
+          <div class="flex items-center justify-start rtl:justify-end">
+            <a href="" class="flex ms-2 lg:me-24">
+>>>>>>> 8835a397ac8d2673162c8bafdb0fda2feeff4fbc
               <img src="/assets/img/logo.png" class="h-10 me-3" alt="FlowBite Logo" />
               <span class="self-center text-2xl font-bold sm:text-3xl whitespace-nowrap">Dompet<span class="text-amber-600">SI</span> </span>
             </a>
@@ -14,7 +22,11 @@
 
     <aside
       id="logo-sidebar"
+<<<<<<< HEAD
       class="fixed top-0 left-0 z-40 w-64 md:mt-25 rounded-tr-5xl h-screen pt-20 md:pt-5 transition-transform -translate-x-full bg-white border-r border-gray-200 sm:translate-x-0 shadow-2xl"
+=======
+      class="hidden lg:flex fixed top-0 left-0 z-40 w-64 lg:mt-25 rounded-tr-5xl h-screen pt-20 lg:pt-5 transition-transform -translate-x-full bg-white border-r border-gray-200 sm:translate-x-0 shadow-2xl"
+>>>>>>> 8835a397ac8d2673162c8bafdb0fda2feeff4fbc
       aria-label="Sidebar"
     >
       <div class="h-full px-3 pb-4 overflow-y-auto">
@@ -54,6 +66,10 @@
           </li>
         </ul>
       </div>
+<<<<<<< HEAD
     </aside>
 
     
+=======
+    </aside>
+>>>>>>> 8835a397ac8d2673162c8bafdb0fda2feeff4fbc

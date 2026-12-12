@@ -55,7 +55,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
   $conn->close();
 }
 ?>
+<<<<<<< HEAD
 
+=======
+>>>>>>> 8835a397ac8d2673162c8bafdb0fda2feeff4fbc
 <!DOCTYPE html>
 <html>
   <head>
@@ -86,6 +89,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
     
 
+<<<<<<< HEAD
     <div class="p-6 sm:ml-64 md:mt-8">
       <div class="">
         <div class="md:bg-white md:p-6 md:ps-8 md:shadow-md rounded-lg rounded-tl-5xl md:h-80 flex flex-col h-full min-h-[520px] md:min-h-[0]">
@@ -139,6 +143,57 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
        
           </form>
         </div>
+=======
+     <!-- Main Konten -->
+     <div class="p-6 sm:ml-64 md:mt-8">
+      <div class="md:bg-white md:p-6 md:ps-8 md:shadow-md rounded-lg rounded-tl-5xl md:h-80 flex flex-col h-full min-h-[520px] md:min-h-[0]">
+        <div class="items-center gap-3 mb-10 hidden md:flex">
+          <div class="md:w-12 w-14 h-14 md:h-12 flex items-center justify-center rounded-full bg-green-600">
+            <i class="fa-solid fa-download text-white text-2xl"></i>
+          </div>
+          <h2 class="text-5xl font-bold">Isi Saldo</h2>
+        </div>
+
+        <?php if (!empty($pesan)): ?>
+          <p style="color: <?= strpos($pesan, '✅') !== false ? 'green' : 'red' ?>"><?= $pesan ?></p>
+        <?php endif; ?>
+
+        <form class="grow flex flex-col justify-between" method="POST" action="">
+          <div>
+            <label class="block text-gray-700 font-semibold mb-2">Nominal</label>
+            <div class="hidden md:flex items-center gap-2 rounded-2xl">
+  <h3 class="text-gray-500 font-bold text-3xl">Rp</h3>
+  <input type="text" id="inputNominalDesktop" name="jumlah_desktop" class="text-3xl font-bold text-gray-700 outline-none border-none bg-transparent" placeholder="0" oninput="formatDesktopInput(this)" />
+  <input type="hidden" name="jumlah" id="hiddenJumlah" />
+</div>
+
+
+            <div class="flex md:hidden items-center gap-2 rounded-2xl">
+              <h3 class="text-gray-500 font-bold text-5xl">Rp</h3>
+              <span id="displayNominal" class="text-gray-500 font-bold text-5xl select-none md:hidden">0</span>
+            </div>
+          </div>
+
+          <!-- NUMPAD -->
+          <div class="grid grid-cols-3 gap-4 mt-8 md:hidden">
+            <button type="button" class="numpad-btn">1</button>
+            <button type="button" class="numpad-btn">2</button>
+            <button type="button" class="numpad-btn">3</button>
+            <button type="button" class="numpad-btn">4</button>
+            <button type="button" class="numpad-btn">5</button>
+            <button type="button" class="numpad-btn">6</button>
+            <button type="button" class="numpad-btn">7</button>
+            <button type="button" class="numpad-btn">8</button>
+            <button type="button" class="numpad-btn">9</button>
+            <button type="button" class="numpad-btn">0</button>
+            <button type="button" class="numpad-btn">000</button>
+            <button type="button" class="numpad-btn" id="deleteBtn"><i class="fa-solid fa-delete-left"></i></button>
+          </div>
+
+          <!-- Tombol Submit -->
+          <button type="submit" class="w-full bg-amber-600 text-white p-3 mt-6 rounded-lg text-lg font-semibold hover:bg-amber-700" onclick="submitJumlah()">Konfirmasi</button>
+        </form>
+>>>>>>> 8835a397ac8d2673162c8bafdb0fda2feeff4fbc
       </div>
     </div>
   </body>
