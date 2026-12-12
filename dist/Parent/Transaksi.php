@@ -1,3 +1,61 @@
+<?php
+session_start();
+include_once '../../php/conn.php';
+
+// Pastikan pengguna sudah login
+if (!isset($_SESSION['santri_id'])) {
+  header("Location: ../../php/logout.php"); // redirect kalau tidak login
+  exit;
+}
+
+$santri_id = $_SESSION['santri_id'];
+$pesan = "";
+$saldoLama = 0;
+$saldoSisa = 0;
+
+if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+  $jumlah = intval(preg_replace("/[^0-9]/", "", $_POST['jumlah']));
+
+  if ($jumlah <= 0) {
+    $pesan = "❌ Jumlah tidak boleh kosong atau nol.";
+  } else {
+    $tipe = 'masuk';
+    $keterangan = 'Isi saldo oleh santri';
+
+    // Cek saldo saat ini
+    $saldoQuery = "SELECT total_saldo FROM saldo WHERE santri_id = ?";
+    $saldoStmt = $conn->prepare($saldoQuery);
+    $saldoStmt->bind_param("i", $santri_id);
+    $saldoStmt->execute();
+    $saldoResult = $saldoStmt->get_result();
+
+    if ($saldoRow = $saldoResult->fetch_assoc()) {
+      $saldoLama = $saldoRow['total_saldo'];
+      $saldoSisa = $saldoLama + $jumlah;
+
+      // Simpan ke riwayat
+      $riwayatQuery = "INSERT INTO riwayat (santri_id, jumlah, tipe, keterangan) 
+                       VALUES (?, ?, ?, ?)";
+      $riwayatStmt = $conn->prepare($riwayatQuery);
+      $riwayatStmt->bind_param("iiss", $santri_id, $jumlah, $tipe, $keterangan);
+      $riwayatStmt->execute();
+
+      // Update saldo
+      $updateSaldo = "UPDATE saldo SET total_saldo = ?, updated_at = NOW() WHERE santri_id = ?";
+      $updateStmt = $conn->prepare($updateSaldo);
+      $updateStmt->bind_param("ii", $saldoSisa, $santri_id);
+      $updateStmt->execute();
+
+      $pesan = "✅ Saldo berhasil ditambahkan sebesar Rp " . number_format($jumlah, 0, ',', '.');
+    } else {
+      $pesan = "❌ Gagal mengambil data saldo.";
+    }
+  }
+
+  $conn->close();
+}
+?>
+
 <!DOCTYPE html>
 <html>
   <head>
@@ -8,24 +66,13 @@
   </head>
 
   <body class="bg-gray-100 md:overflow-hidden">
-    <nav class="fixed top-0 z-50 w-full bg-white border-b border-gray-200 dark:bg-gray-800 dark:border-gray-700 rounded-b-4xl hidden md:flex">
-      <div class="px-3 py-3 lg:px-5 lg:pl-3">
-        <div class="flex items-center justify-between">
-          <div class="flex items-center justify-start rtl:justify-end">
-            <a href="" class="flex ms-2 md:me-24">
-              <img src="/assets/img/logo.png" class="h-10 me-3" alt="FlowBite Logo" />
-              <span class="self-center text-2xl font-bold sm:text-3xl whitespace-nowrap dark:text-white">Dompet<span class="text-amber-600">SI</span> </span>
-            </a>
-          </div>
-        </div>
-      </div>
-    </nav>
+    <?php require_once('../../php/sidebar-parent.php'); ?>
     <nav>
       <!-- Mobile Navbar: hanya tampil di HP -->
       <div class="pt-4 ps-4">
         <div class="flex items-center gap-3">
           <!-- Tombol Keluar -->
-          <a href="/dist/Parent/Profil.html">
+          <a href="/dist/parent/profil.php">
             <button class="text-2xl font-bold text-gray-500">
               <i class="fa-solid fa-arrow-left"></i>
             </button>
@@ -37,49 +84,7 @@
       </div>
     </nav>
 
-    <aside
-      id="logo-sidebar"
-      class="fixed top-0 left-0 z-40 w-64 md:mt-25 rounded-tr-5xl h-screen pt-20 md:pt-5 transition-transform -translate-x-full bg-white border-r border-gray-200 sm:translate-x-0 dark:bg-gray-800 dark:border-gray-700 shadow-2xl"
-      aria-label="Sidebar"
-    >
-      <div class="h-full px-3 pb-4 overflow-y-auto">
-        <ul class="space-y-2 font-semibold text-xl">
-          <li>
-            <a href="/dist/Parent/Profil.html" class="flex items-center p-2 text-gray-900 rounded-lg dark:text-white hover:bg-gray-100 dark:hover:bg-gray-700 group">
-              <span><i class="fa-solid fa-user"></i></span>
-              <span class="ms-3">Profil</span>
-            </a>
-          </li>
-          <li>
-            <a href="/dist/Parent/Riwayat.html" class="flex items-center p-2 text-gray-900 rounded-lg dark:text-white hover:bg-gray-100 dark:hover:bg-gray-700 group">
-              <span><i class="fa-solid fa-list-alt"></i></span>
-              <span class="flex-1 ms-3 whitespace-nowrap">Riwayat</span>
-            </a>
-          </li>
-          <li class="">
-            <a href="/dist/Parent/Transaksi.html" class="flex items-center p-2 text-gray-900 rounded-lg dark:text-white hover:bg-gray-100 dark:hover:bg-gray-700 group">
-              <span><i class="fa-solid fa-money-bill-transfer"></i></span>
-              <span class="flex-1 ms-3 whitespace-nowrap">Transaksi</span>
-            </a>
-          </li>
-          <li class="mb-10">
-            <a href="" class="flex items-center p-2 text-gray-900 rounded-lg dark:text-white hover:bg-gray-100 dark:hover:bg-gray-700 group">
-              <span><i class="fa-solid fa-phone"></i></span>
-              <span class="flex-1 ms-3 whitespace-nowrap">Hubungi Admin</span>
-            </a>
-          </li>
-
-          <li>
-            <a href="/dist/masuk/index.html" class="flex items-center p-2 text-gray-900 rounded-lg dark:text-white hover:bg-gray-100 dark:hover:bg-gray-700 group">
-              <svg class="shrink-0 w-5 h-5 text-gray-500 transition duration-75 dark:text-gray-400 group-hover:text-gray-900 dark:group-hover:text-white" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 18 16">
-                <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M1 8h11m0 0L8 4m4 4-4 4m4-11h3a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2h-3" />
-              </svg>
-              <span class="flex-1 ms-3 whitespace-nowrap">Keluar</span>
-            </a>
-          </li>
-        </ul>
-      </div>
-    </aside>
+    
 
     <div class="p-6 sm:ml-64 md:mt-8">
       <div class="">
@@ -90,6 +95,9 @@
             </div>
             <h2 class="text-5xl font-bold">Isi Saldo</h2>
           </div>
+          <?php if (!empty($pesan)): ?>
+          <p style="color: <?= strpos($pesan, '✅') !== false ? 'green' : 'red' ?>"><?= $pesan ?></p>
+        <?php endif; ?>
 
           <form class="grow flex flex-col justify-between">
             <div>
@@ -127,11 +135,38 @@
             </div>
 
             <!-- ======= KONFIRMASI BUTTON ======= -->
-            <button class="w-full bg-amber-600 text-white p-3 mt-6 rounded-lg text-lg font-semibold hover:bg-amber-700">Konfirmasi</button>
+            <button type="submit" class="w-full bg-amber-600 text-white p-3 mt-6 rounded-lg text-lg font-semibold hover:bg-amber-700" onclick="submitJumlah()">Konfirmasi</button>
+       
           </form>
         </div>
       </div>
     </div>
   </body>
   <script src="/assets/js/parent.js"></script>
+  <script>
+    function submitJumlah() {
+      const nominal = document.getElementById("displayNominal")?.innerText || document.getElementById("inputNominalDesktop")?.value;
+      const cleanNominal = nominal.replace(/[^\d]/g, '');
+      document.getElementById("hiddenJumlah").value = cleanNominal;
+    }
+
+    function submitJumlah() {
+    let nominal;
+    const isMobile = window.innerWidth < 768;
+
+    if (isMobile) {
+      nominal = document.getElementById("displayNominal").innerText;
+    } else {
+      nominal = document.getElementById("inputNominalDesktop").value;
+    }
+
+    const cleanNominal = nominal.replace(/[^\d]/g, '');
+    document.getElementById("hiddenJumlah").value = cleanNominal;
+  }
+
+  function formatDesktopInput(input) {
+    let rawValue = input.value.replace(/[^\d]/g, '');
+    input.value = new Intl.NumberFormat('id-ID').format(rawValue);
+  }
+  </script>
 </html>
